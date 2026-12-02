@@ -1,0 +1,8 @@
+# Piece Sprites
+# Place the following assets here:
+#
+# sword.png             - Single sword/match piece (normal state)
+# sword_highlight.png   - Sword piece (highlighted/selected state)
+# sword_shadow.png      - Drop shadow for sword pieces
+# pirate_captain.png    - Player 1 avatar (pirate captain)
+# pirate_rival.png      - Player 2 avatar (rival pirate)

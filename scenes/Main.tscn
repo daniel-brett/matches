@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://main"]
+
+[ext_resource type="PackedScene" uid="uid://mainmenu" path="res://scenes/MainMenu.tscn" id="mainmenu_scene"]
+
+; Root scene - entry point of the game.
+; Instances MainMenu.tscn directly as its only child.
+
+[node name="Main" type="Node"]
+
+[node name="MainMenu" parent="." instance=ExtResource("mainmenu_scene")]

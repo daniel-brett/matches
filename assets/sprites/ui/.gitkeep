@@ -1,0 +1,11 @@
+# UI Sprites
+# Place the following assets here:
+#
+# icon.png              - App icon (1024x1024)
+# btn_normal.png        - Button default state
+# btn_hover.png         - Button hover state
+# btn_pressed.png       - Button pressed state
+# panel_wood.png        - Wooden panel background
+# banner_rope.png       - Rope banner decoration
+# skull_logo.png        - Main menu skull logo
+# compass.png           - Decorative compass rose

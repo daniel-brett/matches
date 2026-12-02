@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://hud"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="script_hud"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="font_display"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cinzel-VariableFont_wght.ttf" id="font_ui"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_turn"]
+font = ExtResource("font_display")
+font_size = 40
+font_color = Color(1, 0.85, 0.2, 1)
+outline_size = 3
+outline_color = Color(0.1, 0.05, 0, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_status"]
+font = ExtResource("font_ui")
+font_size = 22
+font_color = Color(0.95, 0.95, 0.9, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_player"]
+font = ExtResource("font_display")
+font_size = 20
+font_color = Color(1, 0.85, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_amount"]
+font = ExtResource("font_ui")
+font_size = 20
+font_color = Color(0.95, 0.95, 0.9, 1)
+
+[sub_resource type="Theme" id="Theme_hud"]
+default_font = ExtResource("font_ui")
+default_font_size = 20
+
+; HUD Scene (Heads Up Display)
+; Attach script: res://scripts/hud.gd
+;
+; Node Structure:
+; HUD (CanvasLayer)
+;   ├── Player1Panel (Panel)              <- Left side player card
+;   │   ├── Player1Name (Label)           <- "Captain"
+;   │   └── Player1Avatar (TextureRect)   <- Pirate avatar sprite
+;   ├── Player2Panel (Panel)              <- Right side player card
+;   │   ├── Player2Name (Label)           <- "Rival"
+;   │   └── Player2Avatar (TextureRect)   <- Rival pirate avatar
+;   ├── TurnLabel (Label)                 <- "☠️ Captain's Turn"
+;   ├── StatusLabel (Label)               <- "Select a row!"
+;   ├── AmountSlider (HSlider)            <- Pick how many swords to take
+;   ├── AmountLabel (Label)               <- "Take: 3 swords"
+;   └── ConfirmButton (Button)            <- "Take Swords!"
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("script_hud")
+
+[node name="Player1Panel" type="Panel" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 140.0
+
+[node name="Player1Name" type="Label" parent="Player1Panel"]
+offset_left = 10.0
+offset_top = 10.0
+text = "🏴‍☠️ Captain"
+label_settings = SubResource("LabelSettings_player")
+
+[node name="Player1Avatar" type="TextureRect" parent="Player1Panel"]
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 90.0
+offset_bottom = 120.0
+
+[node name="Player2Panel" type="Panel" parent="."]
+offset_left = 860.0
+offset_top = 20.0
+offset_right = 1060.0
+offset_bottom = 140.0
+
+[node name="Player2Name" type="Label" parent="Player2Panel"]
+offset_left = 10.0
+offset_top = 10.0
+text = "💀 Rival"
+label_settings = SubResource("LabelSettings_player")
+
+[node name="Player2Avatar" type="TextureRect" parent="Player2Panel"]
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 90.0
+offset_bottom = 120.0
+
+[node name="TurnLabel" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 30.0
+offset_right = 740.0
+offset_bottom = 80.0
+text = "☠️ Captain's Turn"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_turn")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 85.0
+offset_right = 740.0
+offset_bottom = 120.0
+text = "Select a row, Captain!"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_status")
+
+[node name="AmountSlider" type="HSlider" parent="."]
+offset_left = 300.0
+offset_top = 860.0
+offset_right = 780.0
+offset_bottom = 900.0
+min_value = 1.0
+max_value = 7.0
+step = 1.0
+visible = false
+
+[node name="AmountLabel" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 910.0
+offset_right = 740.0
+offset_bottom = 950.0
+text = "Take: 1 sword"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_amount")
+
+[node name="ConfirmButton" type="Button" parent="."]
+offset_left = 390.0
+offset_top = 960.0
+offset_right = 690.0
+offset_bottom = 1020.0
+text = "⚔️  Take Swords!"
+disabled = true
+theme = SubResource("Theme_hud")

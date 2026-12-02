@@ -1,0 +1,4 @@
+res://scripts/walk_the_plank.gd
+res://scenes/pieces/Sword.tscn
+res://scenes/GameBoard.tscn
+res://scripts/board.gd

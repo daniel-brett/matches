@@ -1,0 +1,13 @@
+# Sound Effects
+# Place the following assets here:
+#
+# sfx_sword_pick.ogg        - Sword/match being picked up
+# sfx_sword_remove.ogg      - Sword removed from board
+# sfx_splash.ogg            - Splash when pirate hits the water
+# sfx_plank_creak.ogg       - Creaking plank footsteps
+# sfx_btn_click.ogg         - UI button click
+# sfx_btn_hover.ogg         - UI button hover
+# sfx_turn_change.ogg       - Notification of turn switch
+# sfx_victory.ogg           - Winner celebration sound
+# sfx_crowd_gasp.ogg        - Crowd reacting to plank walk
+# sfx_cannon.ogg            - Optional cannon fire for wins

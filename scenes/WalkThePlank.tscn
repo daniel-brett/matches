@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://walktheplank"]
+
+; Walk The Plank Scene - shown when a player loses
+; Attach script: res://scripts/walk_the_plank.gd
+;
+; Node Structure:
+; WalkThePlank (Node2D)
+;   ├── Background (ColorRect)            <- Dark stormy ocean backdrop
+;   ├── PlankSprite (Sprite2D)            <- Wooden plank extending over ocean
+;   ├── PirateSprite (Sprite2D)           <- Losing pirate character
+;   ├── SplashParticles (GPUParticles2D)  <- Water splash on plank-walk
+;   ├── ResultLabel (Label)               <- "💀 Captain walks the plank!"
+;   ├── AnimationPlayer (AnimationPlayer) <- "walk_plank" animation
+;   ├── PlayAgainButton (Button)          <- "Play Again"
+;   └── MainMenuButton (Button)           <- "Main Menu"
+
+[node name="WalkThePlank" type="Node2D"]
+script = ExtResource("res://scripts/walk_the_plank.gd")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.08, 0.2, 1.0)
+
+[node name="PlankSprite" type="Sprite2D" parent="."]
+position = Vector2(540, 600)
+
+[node name="PirateSprite" type="Sprite2D" parent="."]
+position = Vector2(300, 560)
+
+[node name="SplashParticles" type="GPUParticles2D" parent="."]
+position = Vector2(820, 680)
+emitting = false
+amount = 40
+
+[node name="ResultLabel" type="Label" parent="."]
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 980.0
+offset_bottom = 200.0
+text = "💀 Walks the Plank!"
+horizontal_alignment = 1
+
+[sub_resource type="Animation" id="anim_walk_plank"]
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PirateSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.6),
+"transitions": PackedFloat32Array(1.0, 1.0),
+"update": 0,
+"values": [Vector2(300, 560), Vector2(900, 620)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PirateSprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.4, 0.6),
+"transitions": PackedFloat32Array(1.0, 1.0, 1.0),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="anim_library"]
+_data = {
+"walk_plank": SubResource("anim_walk_plank")
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"" : SubResource("anim_library")
+}
+
+[node name="PlayAgainButton" type="Button" parent="."]
+offset_left = 290.0
+offset_top = 820.0
+offset_right = 520.0
+offset_bottom = 880.0
+text = "⚔️  Play Again"
+modulate = Color(1, 1, 1, 0)
+visible = false
+
+[node name="MainMenuButton" type="Button" parent="."]
+offset_left = 560.0
+offset_top = 820.0
+offset_right = 790.0
+offset_bottom = 880.0
+text = "🏠  Main Menu"
+modulate = Color(1, 1, 1, 0)
+visible = false

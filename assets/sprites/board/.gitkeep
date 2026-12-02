@@ -1,0 +1,9 @@
+# Board Sprites
+# Place the following assets here:
+#
+# ship_deck.png         - Wooden ship deck background
+# plank.png             - The walk-the-plank plank
+# row_divider.png       - Decorative rope divider between rows
+# treasure_chest.png    - Victory treasure chest
+# ocean_bg.png          - Static ocean fallback (if shader not used)
+# storm_overlay.png     - Dark overlay for the lose screen
